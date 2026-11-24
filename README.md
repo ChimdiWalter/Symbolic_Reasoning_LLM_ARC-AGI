@@ -128,3 +128,19 @@ expressed.
 Each folder holds its protocol, code, tests, saved outputs and a results record (`RESULTS.md`). What a rerun needs
 is described in [docs/FOLLOW_UP_STUDIES_20261116.md](docs/FOLLOW_UP_STUDIES_20261116.md). Work still in progress
 is not part of this update.
+
+## Development studies completed since 16 November
+
+CORA (Constructive Operator Reasoning Architecture) asks what a solver should change when a rule fails. Can it use the failed examples to build a missing operation or find a better way to describe the input, then use that change on a fresh problem?
+
+Each setting in a controlled study contained a group of generated puzzles about the same hidden measurement, a rule that assigns a number to a 3-by-4 grid of empty and filled squares. Each puzzle used that number to help decide between two labels. One search dropped a candidate as soon as an example contradicted it. The other examined candidates in the same order with the same work allowance. Early rejection recovered the correct measurement in **60 of 98** settings. Fixed search recovered it in **38 of 98**. Neither released a wrong measurement at this stage.
+
+On 392 later tasks, separate puzzles presented after the initial examples that used the same measurement, early rejection gave 132 correct answers and 116 wrong ones. Fixed search gave 93 correct and 99 wrong. The extra 17 wrong answers failed the study’s advance requirement for reliability. On 196 tasks where the measurement changed, early rejection gave 74 correct and 49 wrong, compared with 3 correct and 27 wrong. These are generated tasks. The comparison took 0.79 CPU-hours and used no GPU. The accompanying [summary checker](docs/development_20261124/compare_counts.py) reproduces these comparisons from the [reported counts](docs/development_20261124/aggregate_counts.json).
+
+A separate program-construction pilot tested 14 settings with three ways of searching. Each found one correct operation on the same setting. Eleven settings reached the search limit and two were excluded in each arm. Giving the search its own failure report produced no additional solutions. The pilot used 1.60 CPU-hours and no GPU.
+
+On 200 previously examined ARC training puzzles, a new search over the visible examples released no answers. It took 28.54 CPU-seconds and used no GPU.
+
+These studies are development work following the competition entry. The competition scores belong to the earlier submitted systems.
+
+The competition entry used the checking part of this idea. It kept a rule only if it reproduced all the examples and, when refitted with each example set aside in turn, predicted that example’s answer among its first two choices. When no rule passed, it withheld its answer and the competition software filled the slot with a copy of the input. On Kaggle’s public leaderboard, which scored answers to 120 hidden puzzles, CORA alone scored 0.83%. The hybrid scored 24.03% using our implementation of NVARC, the ARC Prize 2025 solution by Ivan Sorokin and Jean-François Puget. Its neural model supplied the first answer and CORA could replace the second. We could not measure CORA’s contribution on the hidden puzzles. The [research direction](docs/development_20261124/DIRECTION.md) explains what transferred to circuits and biology and how we plan to test new rules.

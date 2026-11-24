@@ -1,0 +1,96 @@
+{
+  "study": "Controlled search comparison",
+  "sources": {
+    "early": {
+      "exact": 60,
+      "wrong": 0,
+      "unanswered": 38
+    },
+    "fixed": {
+      "exact": 38,
+      "wrong": 0,
+      "unanswered": 60
+    },
+    "early_only": 22,
+    "fixed_only": 0
+  },
+  "later_recurring": {
+    "early": {
+      "exact": 132,
+      "wrong": 116,
+      "unanswered": 144
+    },
+    "fixed": {
+      "exact": 93,
+      "wrong": 99,
+      "unanswered": 200
+    }
+  },
+  "later_shifted": {
+    "early": {
+      "exact": 74,
+      "wrong": 49,
+      "unanswered": 73
+    },
+    "fixed": {
+      "exact": 3,
+      "wrong": 27,
+      "unanswered": 166
+    }
+  },
+  "cost_hours": {
+    "cpu": 0.79,
+    "wall_prediction_to_scoring": 1.09,
+    "wall_to_durable_record": 1.29,
+    "gpu": 0
+  },
+  "subsequent_studies": {
+    "competition_history": {
+      "metric": "2026 Kaggle ARC-AGI-2 public leaderboard, percent",
+      "early_symbolic": 0,
+      "early_symbolic_construction": 0,
+      "selected_symbolic": 0.83,
+      "selected_hybrid": 24.03,
+      "separate_nvarc_reproduction": 27.64
+    },
+    "engine_agreement": {
+      "circuit": {
+        "archived_assignments": 771,
+        "compared": 651,
+        "excluded": 120,
+        "fields_compared": 13020,
+        "fields_different": 0
+      },
+      "grid": {
+        "invented_puzzles": 10,
+        "test_inputs": 11,
+        "fields_compared": 386,
+        "fields_different": 0
+      }
+    },
+    "circuit_repetition": {
+      "functions": 177,
+      "designs": 25,
+      "designs_with_gain": 2,
+      "evidence_guided_exact": 4,
+      "fixed_exact": 0,
+      "shuffled_exact": 0,
+      "design_level_two_sided_p": 0.5
+    },
+    "construction_pilot": {
+      "settings": 14,
+      "search_methods": 3,
+      "correct_settings_per_method": 1,
+      "limit_reached_per_method": 11,
+      "excluded_per_method": 2,
+      "cpu_hours_rounded": 1.6,
+      "gpu_hours": 0
+    },
+    "grid_search_check": {
+      "exposed_training_tasks": 200,
+      "answers_released": 0,
+      "cpu_seconds": 28.54,
+      "gpu_hours": 0
+    }
+  }
+}
