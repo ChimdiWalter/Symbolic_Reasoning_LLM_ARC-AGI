@@ -251,3 +251,11 @@ branch [`arc2026-sprint`](https://github.com/ChimdiWalter/Symbolic_Reasoning_LLM
   plain search, with no neural model. Three of them are comparison studies, and none met its declared benefit
   criterion. All four are reported in full, with protocols, code, saved outputs and results records. The README
   of that branch gives the numbers.
+
+## Update, 24 November 2026
+
+CORA (Constructive Operator Reasoning Architecture) asks what a solver should change when a rule fails. Can it use the failed examples to build a missing operation or find a better way to describe the input, then use that change on a fresh problem?
+
+The competition entry used the checking part of this idea. It kept a rule only if it reproduced all the examples and, when refitted with each example set aside in turn, predicted that example’s answer among its first two choices. When no rule passed, it withheld its answer and the competition software filled the slot with a copy of the input. On Kaggle’s public leaderboard, which scored answers to 120 hidden puzzles, CORA alone scored 0.83%. The hybrid scored 24.03% using our implementation of NVARC, the ARC Prize 2025 solution by Ivan Sorokin and Jean-François Puget. Its neural model supplied the first answer and CORA could replace the second. We could not measure CORA’s contribution on the hidden puzzles.
+
+In a separate study of generated 3-by-4 grids, a setting grouped puzzles built around one hidden measurement, a rule that assigns a number to a grid. Rejecting a candidate as soon as an example contradicted it recovered the measurement in 60 of 98 settings, against 38 for fixed search with the same work allowance. When the solvers used what they had found on 392 further puzzles sharing those measurements, early rejection also gave 17 more wrong answers and missed the study’s reliability requirement. A program-construction pilot produced no additional solutions. A separate check on 200 previously examined ARC training puzzles released no answers. The [development results](https://github.com/ChimdiWalter/Symbolic_Reasoning_LLM_ARC-AGI/tree/arc2026-sprint#development-studies-completed-since-16-november) and [research direction](https://github.com/ChimdiWalter/Symbolic_Reasoning_LLM_ARC-AGI/blob/arc2026-sprint/docs/development_20261124/DIRECTION.md) explain the comparisons and the evidence for transfer beyond puzzles.
