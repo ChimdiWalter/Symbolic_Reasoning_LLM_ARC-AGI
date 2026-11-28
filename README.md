@@ -152,3 +152,7 @@ On 1,000 published ARC-AGI-2 training puzzles, the November CORA configuration s
 ## Further development comparison, 28 November 2026
 
 Expanded symbolic search solved 127 of the 1,000 public training puzzles, up from 115. A fixed search through the same transformations reached the same 127. The neural-assisted system held at 28 of 120 whole puzzles and 44 of 172 grids on the exposed evaluation set. [Counts, comparison and scoring definitions](docs/research_comparison_20261128/README.md)
+
+## Follow-up on training coverage, 28 November 2026
+
+The prespecified symbolic system solved 129 of 1,000 public training puzzles, up from 127. A simpler control matched 129, and an alternative fixed ordering reached 130. The assisted system stayed at 28 of 120 whole puzzles and 44 of 172 output grids on the exposed evaluation. [Paired counts and controls](docs/coverage_followup_20261128/README.md)
