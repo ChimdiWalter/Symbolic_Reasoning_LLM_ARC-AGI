@@ -1,0 +1,56 @@
+{
+  "date": "2026-11-28",
+  "training": {
+    "puzzles": 1000,
+    "output_grids": 1076,
+    "configurations": [
+      {
+        "name": "CORA without neural predictions",
+        "previous": {
+          "whole_puzzles": 96,
+          "exact_grids": 102
+        },
+        "current": {
+          "whole_puzzles": 107,
+          "exact_grids": 113
+        }
+      },
+      {
+        "name": "CORA with NVARC predictions",
+        "previous": {
+          "whole_puzzles": 220,
+          "exact_grids": 230
+        },
+        "current": {
+          "whole_puzzles": 226,
+          "exact_grids": 236
+        }
+      }
+    ]
+  },
+  "public_evaluation": {
+    "puzzles": 120,
+    "output_grids": 172,
+    "configuration": "CORA with NVARC predictions",
+    "previous": {
+      "whole_puzzles": 28,
+      "exact_grids": 44
+    },
+    "current": {
+      "whole_puzzles": 28,
+      "exact_grids": 44
+    }
+  },
+  "competition": [
+    {
+      "name": "CORA-only (O+ v2)",
+      "submission_id": "57902131",
+      "public_score_percent": 0.83
+    },
+    {
+      "name": "Neural-assisted (H)",
+      "submission_id": "57867631",
+      "public_score_percent": 24.03
+    }
+  ]
+}
