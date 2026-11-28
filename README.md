@@ -263,3 +263,7 @@ In a separate study of generated 3-by-4 grids, a setting grouped puzzles built a
 ## Development update, 28 November 2026
 
 On 1,000 published ARC-AGI-2 training puzzles, the November CORA configuration solved **107 whole puzzles**, up from **96** in its preceding checkpoint. With NVARC predictions available, the corresponding count rose from **220 to 226**. On the 120 published evaluation puzzles used in development, the assisted system stayed at **28 whole puzzles and 44 of 172 output grids**. The [dated results and scoring definitions](https://github.com/ChimdiWalter/Symbolic_Reasoning_LLM_ARC-AGI/blob/cora-arc2026-public-2026-11-28/docs/development_20261128/README.md) explain the comparison and link to the runnable competition entry.
+
+## Further development comparison, 28 November 2026
+
+Expanded symbolic search solved 127 of the 1,000 public training puzzles, up from 115. A fixed search through the same transformations reached the same 127. The neural-assisted system held at 28 of 120 whole puzzles and 44 of 172 grids on the exposed evaluation set. [Counts, comparison and scoring definitions](https://github.com/ChimdiWalter/Symbolic_Reasoning_LLM_ARC-AGI/blob/arc2026-sprint/docs/research_comparison_20261128/README.md)
