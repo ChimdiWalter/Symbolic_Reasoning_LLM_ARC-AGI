@@ -1,3 +1,48 @@
+# CORA for ARC-AGI-2
+
+CORA, the Constructive Operator Reasoning Architecture, searches for small programs that explain examples. This release applies it to ARC-AGI-2. Each puzzle shows a few input and output grids and asks for the output on a new grid.
+
+## Latest updates
+
+- **December 2026 development results.** Two comparisons on invented and simulated data, both negative or inconclusive. Keeping verified programs showed no demonstrated advantage over a fresh search, and choosing measurements exactly did not make the mechanisms accepted in simulated enzyme kinetics more accurate. [Results, counts and checker](https://github.com/ChimdiWalter/Symbolic_Reasoning_LLM_ARC-AGI/tree/cora-arc2026-public-2026-12-15/docs/development_20261215)
+- **CORA Scientific Discovery Studio.** An interactive page of precomputed simulated cases. It is a showcase, not the research engine. [Open the Studio](https://chimdiwalter.github.io/Symbolic_Reasoning_LLM_ARC-AGI/)
+- **November 2026 development results.** Search and training-coverage comparisons on the public ARC-AGI-2 training puzzles, listed in the dated updates at the end of this page.
+
+## How the solver works
+
+CORA represents a grid with objects and typed operations. Candidate programs run on every example. The acceptance checks replay the examples and test whether a search with one example held aside can recover its answer. When the checks leave insufficient evidence, CORA abstains. The competition submission fills its required slot with a copy of the input when the symbolic solver abstains.
+
+A separate study used failed demonstrations to describe a missing operation, then searched for a replacement with the required behavior. The technical report explains the construction study and its limits. The scored CORA-only entry used the checking pipeline. [Technical report](https://github.com/ChimdiWalter/Symbolic_Reasoning_LLM_ARC-AGI/blob/cora-arc2026-public-2026-11-24/paper/final_20261108/CORA_ARC_PAPER.pdf)
+
+## Results and limitations
+
+| Test | Result | Scope |
+| --- | --- | --- |
+| CORA-only ARC Prize entry | **0.83%** on the public leaderboard | Leaderboard score for the symbolic entry. |
+| Neural entry with CORA on attempt 2 | **24.03%** on the public leaderboard | CORA changed none of the 172 public evaluation predictions in this comparison. Its contribution on the hidden evaluation is unknown. |
+| Public ARC-style benchmarks | **295/308** correct among answered outputs on 1D-ARC, **19/20** on Mini-ARC, **44/54** on ConceptARC | Answer coverage was 50%, 13% and 11% respectively. |
+| Held-out cell images | Strict CORA made no edits, so its scores equal the baseline | This test provided no evidence of learned transfer. |
+
+The report and results page explain the evaluation sets, controls and failure cases. [Published results](https://github.com/ChimdiWalter/Symbolic_Reasoning_LLM_ARC-AGI/blob/cora-arc2026-public-2026-11-24/docs/RESULTS.md)
+
+## Run the public demonstration
+
+Start with the CORA-only CPU notebook and the public evaluation recipe. The pinned instructions specify the environment, how to rerun the saved notebook locally or on Kaggle, and how to check its output. The separate scorer can also check the frozen predictions against a copy of ARC's evaluation solutions. [Notebook and scorer instructions](https://github.com/ChimdiWalter/Symbolic_Reasoning_LLM_ARC-AGI/blob/cora-arc2026-public-2026-11-24/kaggle_entries/README.md#how-to-rerun)
+
+```sh
+python3 kaggle_entries/score_rehearsal.py --solutions PATH/TO/arc-agi_evaluation_solutions.json
+```
+
+Run that command from the public repository root. It checks saved predictions. To generate predictions, follow the notebook's rerun instructions.
+
+## Release scope
+
+The public release focuses on ARC grid reasoning and the associated studies. [CORA Scientific Discovery Studio](https://chimdiwalter.github.io/Symbolic_Reasoning_LLM_ARC-AGI/) is a separate, precomputed showcase for comparing scientific explanations and choosing informative measurements in simulations. The newer shared reasoning architecture is also separate from this public release.
+
+## Earlier research log
+
+The dated updates below are kept as first published. Where they differ from the summary above, the summary above is current.
+
 # The Learner Must Re-Derive
 ### Certified program induction and failure-driven language extension for ARC-AGI-2 (CORA)
 
@@ -271,3 +316,7 @@ Expanded symbolic search solved 127 of the 1,000 public training puzzles, up fro
 ## Follow-up on training coverage, 28 November 2026
 
 The prespecified symbolic system solved 129 of 1,000 public training puzzles, up from 127. A simpler control matched 129, and an alternative fixed ordering reached 130. The assisted system stayed at 28 of 120 whole puzzles and 44 of 172 output grids on the exposed evaluation. [Paired counts and controls](https://github.com/ChimdiWalter/Symbolic_Reasoning_LLM_ARC-AGI/blob/arc2026-sprint/docs/coverage_followup_20261128/README.md)
+
+## Development update, 15 December 2026
+
+Two December development comparisons used invented or simulated data generated for development. Neither used ARC evaluation puzzles, and neither is a registered or scored result. On 144 invented grid-puzzle episodes, a version that keeps the programs it has verified answered 92 correctly, against 88 for an optimized fresh search. On the measure that also credits appropriate withholding (119 against 115), the two versions differed on 42 episodes, and an exact two-sided sign test gives p = 0.64. The comparison was inconclusive: neither a difference nor equivalence is established. In 1,100 simulated enzyme-kinetics episodes, computing a measurement-choice criterion exactly did not make accepted mechanisms more accurate: 680 right and 228 wrong, against 683 and 213 for CORA's binned measure. About three quarters of the wrong acceptances came from two problem types designed to be hard, including problems where the data usually cannot identify the mechanism. [Results, aggregate counts and checker](https://github.com/ChimdiWalter/Symbolic_Reasoning_LLM_ARC-AGI/tree/cora-arc2026-public-2026-12-15/docs/development_20261215) · [CORA Scientific Discovery Studio](https://chimdiwalter.github.io/Symbolic_Reasoning_LLM_ARC-AGI/)
