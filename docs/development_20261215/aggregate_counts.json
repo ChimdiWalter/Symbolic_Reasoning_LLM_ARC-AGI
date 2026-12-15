@@ -1,0 +1,73 @@
+{
+  "release": "CORA development results, 15 December 2026",
+  "data": "invented or simulated development data; no ARC evaluation puzzles; not registered or scored",
+  "kept_programs_vs_fresh_search": {
+    "task_source": "invented grid puzzles generated for development",
+    "episodes_planned": 240,
+    "episodes_run": 144,
+    "versions": {
+      "keeping_verified_programs": {
+        "correct": 92,
+        "appropriate_withholding": 27,
+        "correct_or_appropriate_withholding": 119,
+        "only_this_version_succeeded": 23
+      },
+      "fresh_search": {
+        "correct": 88,
+        "appropriate_withholding": 27,
+        "correct_or_appropriate_withholding": 115,
+        "only_this_version_succeeded": 19
+      }
+    },
+    "reported_sign_test_p_two_sided": 0.644,
+    "earlier_version_same_episodes": {
+      "measure": "correct_or_appropriate_withholding",
+      "keeping_verified_programs": 89,
+      "fresh_search": 115
+    },
+    "work_limit_per_puzzle_units": {
+      "earlier": 400,
+      "later": 1000
+    }
+  },
+  "measurement_choice": {
+    "task_source": "simulated enzyme-kinetics problems",
+    "episodes": 1100,
+    "problem_types": 11,
+    "problems_per_type": 100,
+    "checked_episodes": 220,
+    "choices_checked_per_episode": 4,
+    "checked_choices": 880,
+    "unidentifiable_type_problems_not_separable_noise_free": 87,
+    "methods": {
+      "binned_information_measure": {
+        "right": 683,
+        "wrong": 213,
+        "nothing": 204,
+        "reference_best_choices": 807,
+        "near_identical_type": {"right": 10, "wrong": 69},
+        "unidentifiable_type": {"right": 0, "wrong": 99}
+      },
+      "design_criterion_sampled": {
+        "right": 688,
+        "wrong": 233,
+        "nothing": 179,
+        "reference_best_choices": 695,
+        "near_identical_type": {"right": 12, "wrong": 71},
+        "unidentifiable_type": {"right": 0, "wrong": 100}
+      },
+      "design_criterion_exact": {
+        "right": 680,
+        "wrong": 228,
+        "nothing": 192,
+        "reference_best_choices": 880,
+        "near_identical_type": {"right": 11, "wrong": 72},
+        "unidentifiable_type": {"right": 0, "wrong": 100}
+      }
+    },
+    "problem_by_problem_against_exact": {
+      "binned_information_measure": {"exact_right_other_not": 8, "other_right_exact_not": 11},
+      "design_criterion_sampled": {"exact_right_other_not": 15, "other_right_exact_not": 23}
+    }
+  }
+}
