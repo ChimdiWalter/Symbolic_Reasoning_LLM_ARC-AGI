@@ -1,0 +1,28 @@
+{
+ "data": "public ARC-AGI-2 training set (1000 puzzles); in each fold one demonstration is held back and the rest are visible",
+ "development": {
+  "puzzles": 685,
+  "folds": 2224,
+  "right_and_wrong_releases": {
+   "3.2 million work units": {"version_1": {"right": 293, "wrong": 8}, "version_2": {"right": 327, "wrong": 8}, "version_3": {"right": 327, "wrong": 8}},
+   "6.4 million work units": {"version_1": {"right": 345, "wrong": 8}, "version_2": {"right": 379, "wrong": 8}, "version_3": {"right": 383, "wrong": 8}}
+  },
+  "shared_wrong_releases": {"releases": 8, "puzzles": 7},
+  "version_2_over_version_1": {"right_gained": 34, "puzzles": 10, "right_lost": 0},
+  "version_3_over_version_2": {"3.2 million work units": {"right_gained": 0}, "6.4 million work units": {"right_gained": 4, "puzzles": 1}}
+ },
+ "held_apart": {
+  "scope": "disjoint from the 685-puzzle development roster; an earlier exploratory census included all 1,000 training puzzles, so this is development evidence",
+  "puzzles_outside_the_development_roster": 315,
+  "excluded_with_only_two_demonstrations": 44,
+  "puzzles": 271,
+  "folds": 893,
+  "outcomes_as_labelled_by_the_solver": {"right": 21, "wrong": 4, "ambiguous": 8, "undefined": 22, "no_fit": 335, "unsupported": 501, "unsupported_scope": 2}
+ },
+ "comparison": {
+  "development_version_3_at_6.4_million": {"right": 383, "wrong": 8},
+  "held_apart": {"right": 21, "wrong": 4},
+  "fisher_exact_two_sided_p_rounded": 0.0036,
+  "fisher_note": "unadjusted and at fold level; folds from the same puzzle can be dependent"
+ }
+}
